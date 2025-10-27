@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+    <h2>{{ titulo }}</h2>
+    <form method="post" enctype="multipart/form-data" class="form-styled">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'app_Tiendademagia:listar_clientes' %}" class="btn">Cancelar</a>
+            
+            {% if cliente %}
+            <a href="{% url 'app_Tiendademagia:detalle_cliente' cliente.id %}" class="btn btn-secondary">Volver a Detalle</a>
+            {% endif %}
+        </div>
+    </form>
+{% endblock %}

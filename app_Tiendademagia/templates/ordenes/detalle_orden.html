@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block titulo %}Detalle Orden #{{ orden.id }}{% endblock %}
+
+{% block contenido %}
+    <article class="client-detail">
+        <h1>Detalle de la Orden #{{ orden.id }}</h1>
+        
+        <div class="client-banner" style="flex-direction: column; align-items: flex-start;">
+            <div class="client-info">
+                <p><strong>Cliente:</strong> <a href="{% url 'app_Tiendademagia:detalle_cliente' orden.cliente_fk.id %}">{{ orden.cliente_fk.nombre }}</a></p>
+                <p><strong>Fecha:</strong> {{ orden.fecha_orden|date:"d M, Y H:i" }}</p>
+                <p><strong>Monto Total:</strong> **${{ orden.monto_total }}**</p>
+                <p><strong>Estado:</strong> <span class="status-{{ orden.estado_orden|lower }}">{{ orden.get_estado_orden_display }}</span></p>
+            </div>
+        </div>
+
+        <section class="orders-section">
+            <h2>Comprobante / Imagen del Pedido</h2>
+            {% if orden.url_imagen %}
+                <a href="{{ orden.url_imagen.url }}" target="_blank">
+                    <img src="{{ orden.url_imagen.url }}" alt="Comprobante de la Orden" style="max-width: 400px; border-radius: 8px; margin-top: 15px; display: block; height: auto;">
+                </a>
+            {% else %}
+                <p class="empty-message">No se adjuntó ninguna imagen o comprobante a esta orden.</p>
+            {% endif %}
+        </section>
+
+        <div class="detail-actions" style="margin-top: 2rem;">
+            <a href="{% url 'app_Tiendademagia:editar_orden' orden.id %}" class="btn btn-secondary">✏️ Editar Orden</a>
+            <a href="{% url 'app_Tiendademagia:borrar_orden' orden.id %}" class="btn btn-danger">🗑️ Borrar Orden</a>
+            <a href="{% url 'app_Tiendademagia:listar_ordenes' %}" class="btn">Volver al Listado</a>
+        </div>
+    </article>
+{% endblock %}

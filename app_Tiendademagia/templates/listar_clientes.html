@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block titulo %}Clientes | Tienda de Magia{% endblock %}
+
+{% block contenido %}
+    <div class="page-header">
+        <h2>Clientes Registrados en el Grimorio</h2>
+    </div>
+
+    <ul class="client-grid">
+        {% for cliente in clientes %}
+        <li class="client-card">
+            <a href="{% url 'app_Tiendademagia:detalle_cliente' cliente.id %}">
+                {% if cliente.icono %}
+                    <img src="{{ cliente.icono.url }}" alt="Icono de {{ cliente.nombre }}" class="client-img">
+                {% else %}
+                    <div class="client-placeholder">👤</div>
+                {% endif %}
+                <h3>{{ cliente.nombre }}</h3>
+                <p class="client-email">{{ cliente.email }}</p>
+            </a>
+        </li>
+        {% empty %}
+        <li class="no-clients">No hay clientes mágicos registrados aún.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

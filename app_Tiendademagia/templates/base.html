@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Tienda de Magia 🔮{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="main-header">
+            <h1><a href="{% url 'app_Tiendademagia:listar_clientes' %}">🔮 Tienda de Magia</a></h1>
+            <nav class="main-nav">
+                <a href="{% url 'app_Tiendademagia:listar_clientes' %}">👥 Clientes</a>
+                <a href="{% url 'app_Tiendademagia:listar_ordenes' %}">📜 Órdenes</a>
+                <a href="{% url 'app_Tiendademagia:crear_cliente' %}" class="btn btn-primary">➕ Nuevo Cliente</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            {% block contenido %}{% endblock %}
+        </main>
+        
+        <footer class="main-footer">
+            <p>© 2025 Proyecto Final - Tienda de Magia</p>
+        </footer>
+    </div>
+</body>
+</html>

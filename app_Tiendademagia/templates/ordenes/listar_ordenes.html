@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block titulo %}Órdenes | Tienda de Magia{% endblock %}
+
+{% block contenido %}
+    <div class="page-header">
+        <h2>Listado de Órdenes de Venta</h2>
+        <a href="{% url 'app_Tiendademagia:crear_orden' %}" class="btn btn-primary">➕ Crear Nueva Orden</a>
+    </div>
+
+    <table class="order-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Monto Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for orden in ordenes %}
+            <tr>
+                <td data-label="ID">#{{ orden.id }}</td>
+                <td data-label="Cliente"><a href="{% url 'app_Tiendademagia:detalle_cliente' orden.cliente_fk.id %}">{{ orden.cliente_fk.nombre }}</a></td>
+                <td data-label="Fecha">{{ orden.fecha_orden|date:"d M, Y" }}</td>
+                <td data-label="Monto Total">${{ orden.monto_total }}</td>
+                <td data-label="Estado" class="status-{{ orden.estado_orden|lower }}">{{ orden.get_estado_orden_display }}</td>
+                <td data-label="Acciones">
+                    <a href="{% url 'app_Tiendademagia:detalle_orden' orden.id %}" class="btn btn-secondary btn-small">Ver</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center;">No hay órdenes registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

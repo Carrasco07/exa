@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+    <h2>Confirmar Eliminación</h2>
+    <div class="confirmation-box">
+        <p>¿Estás **ABSOLUTAMENTE** seguro de que deseas borrar al cliente **"{{ cliente.nombre }}"**?</p>
+        <p class="warning">¡Advertencia! Se eliminarán **{{ cliente.ordenes.count }}** órdenes de venta asociadas. Esta acción es irreversible.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="actions">
+                <button type="submit" class="btn btn-danger">Sí, Borrar Permanentemente</button>
+                <a href="{% url 'app_Tiendademagia:detalle_cliente' cliente.id %}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
